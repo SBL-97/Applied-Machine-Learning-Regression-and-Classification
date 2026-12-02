@@ -28,7 +28,7 @@ library(ggfortify)
 
 #### Import and prepare the EWCS dataset.
 ```{r import and prepare the EWCS dataset}
-ewcs=read.table("EWCS_2016.csv",sep=",",header=TRUE)
+ewcs=read.table("data files/EWCS_2016.csv",sep=",",header=TRUE)
 ewcs[,][ewcs[, ,] == -999] <- NA
 kk=complete.cases(ewcs)
 ewcs=ewcs[kk,]
@@ -221,8 +221,8 @@ library(e1071)
 
 #### Import and prepare the student performance dataset.
 ```{r import student performance dataset}
-school1=read.table("student-mat.csv",sep=";",header=TRUE) # Mathematics
-school2=read.table("student-por.csv",sep=";",header=TRUE) # Portuguese
+school1=read.table("data files/student-mat.csv",sep=";",header=TRUE) # Mathematics
+school2=read.table("data files/student-por.csv",sep=";",header=TRUE) # Portuguese
 schools=merge(school1, school2, by=c("school","sex","age","address","famsize","Pstatus","Medu","Fedu","Mjob","Fjob","reason","nursery","internet"))
 ```
 
@@ -818,7 +818,7 @@ library(ROSE)
 
 #### Import and prepare the bank marketing dataset.
 ```{r import}
-bank = read.table("bank.csv",sep=";",header=TRUE, stringsAsFactors = T)
+bank = read.table("data files/bank.csv",sep=";",header=TRUE, stringsAsFactors = T)
 ```
 <br/>
 * Exclude column "duration" since our intention is to have a realistic predictive model.
